@@ -1,0 +1,99 @@
+# 要想使用这些示例, 直接将这些代码追加到源代码下方
+
+# 示例1: 简单的1的补码（将0变1，1变0）
+print("=" * 60)
+print("示例1: 二进制取反 (1的补码)")
+print("=" * 60)
+
+# 规则: 读取0写1右移，读取1写0右移，遇到空白停机
+rules1 = [
+    ("q0", "0", "1", "R", "q0"),
+    ("q0", "1", "0", "R", "q0"),
+    ("q0", "_", "_", "N", "halt"),  # 遇到空白停机
+]
+tape1 = "10110"
+
+print(f"初始纸带: {tape1}")
+print(f"规则:")
+for r in rules1:
+    print(f"  {r}")
+
+tm1 = TuringMachine(tape1, rules1, "q0")
+result1, steps1, final_state1 = tm1.run(verbose=True)
+print(f"\n结果纸带: '{result1}'")
+print(f"执行步数: {steps1}")
+print(f"最终状态: {final_state1}")
+
+
+# 示例2: 在字符串末尾添加字符 'X'
+print("\n" + "=" * 60)
+print("示例2: 在字符串末尾添加 'X'")
+print("=" * 60)
+
+# 找到空白位置，写入X然后停机
+rules2 = [
+    ("q0", "a", "a", "R", "q0"),  # 跳过a
+    ("q0", "b", "b", "R", "q0"),  # 跳过b
+    ("q0", "_", "X", "N", "halt"),  # 在空白处写X，停机
+]
+tape2 = "abab"
+
+print(f"初始纸带: {tape2}")
+print(f"规则:")
+for r in rules2:
+    print(f"  {r}")
+
+tm2 = TuringMachine(tape2, rules2, "q0")
+result2, steps2, final_state2 = tm2.run(verbose=True)
+print(f"\n结果纸带: '{result2}'")
+print(f"执行步数: {steps2}")
+print(f"最终状态: {final_state2}")
+
+
+# 示例3: 报错示例（卡住）
+print("\n" + "=" * 60)
+print("示例3: 错误处理（卡住）")
+print("=" * 60)
+
+rules3 = [
+    ("q0", "0", "1", "R", "q0"),
+    # 没有定义遇到 '1' 时的操作
+]
+tape3 = "01"
+
+print(f"初始纸带: {tape3}")
+print(f"规则: 只定义了遇到'0'的操作")
+
+try:
+    tm3 = TuringMachine(tape3, rules3, "q0")
+    result3, steps3, final_state3 = tm3.run()
+    print(f"结果: {result3}")
+except RuntimeError as e:
+    print(f"\n✓ 错误捕获: {e}")
+
+
+# 示例4: 复制一个字符（将第一个字符复制到末尾）
+print("\n" + "=" * 60)
+print("示例4: 复制第一个字符到末尾")
+print("=" * 60)
+
+# 复制 'a' 到末尾
+rules4 = [
+    ("q0", "a", "A", "R", "q1"),  # 标记第一个a为A，进入q1
+    ("q1", "a", "a", "R", "q1"),  # 跳过其他a
+    ("q1", "_", "a", "L", "q2"),  # 到末尾写a，左移
+    ("q2", "a", "a", "L", "q2"),  # 左移跳过a
+    ("q2", "A", "a", "N", "halt"),  # 回到开头，恢复A为a，停机
+]
+tape4 = "aaa"
+
+print(f"初始纸带: {tape4}")
+print(f"规则:")
+for r in rules4:
+    print(f"  {r}")
+
+tm4 = TuringMachine(tape4, rules4, "q0")
+result4, steps4, final_state4 = tm4.run(verbose=True)
+print(f"\n结果纸带: '{result4}'")
+print(f"执行步数: {steps4}")
+print(f"最终状态: {final_state4}")
