@@ -105,14 +105,13 @@ def parse_rules(rule_strings):
     return rules
 
 
-if __name__ == "main":
-    intput = ""  # 填入实际的输入内容
-    rules = [
-        # 写入若干五元操作规则, 顺序随意
-    ]
-    init_state = ""  # 填入实际的初始状态
-    tm = TuringMachine(input, rules, init_state)
-    out, steps, finla_state = tm.run()
-    print(f"结果纸带: '{out}'")
-    print(f"执行步数: {steps}")
-    print(f"最终状态: {finla_state}")
+inputs = ""  # 填入实际的输入内容
+rules = [
+    # 写入若干五元操作规则, 顺序随意
+]
+init_state = ""  # 填入实际的初始状态
+tm = TuringMachine(inputs, rules, init_state)
+out, steps, finla_state = tm.run()
+print(f"结果纸带: '{out}'")
+print(f"执行步数: {steps}")
+print(f"最终状态: {finla_state}")
